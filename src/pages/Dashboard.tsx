@@ -3,6 +3,8 @@ import { VideoPlayer } from "@/components/dashboard/VideoPlayer";
 import { AlertsSidebar } from "@/components/dashboard/AlertsSidebar";
 import { ControlHUD } from "@/components/dashboard/ControlHUD";
 import { StatCard } from "@/components/dashboard/StatCard";
+import { LivePreviews } from "@/components/dashboard/LivePreviews";
+import { RecentVideos } from "@/components/dashboard/RecentVideos";
 import { Clock, Brain, HeartPulse, Zap, Radio, Shield } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -27,6 +29,18 @@ export default function Dashboard() {
           {/* Video Player - Main Hero */}
           <div className="col-span-12 xl:col-span-8">
             <VideoPlayer />
+            
+            {/* Live Previews under main video */}
+            <div className="mt-4">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="glass-card"
+              >
+                <LivePreviews />
+              </motion.div>
+            </div>
           </div>
 
           {/* Alerts Sidebar */}
@@ -110,6 +124,11 @@ export default function Dashboard() {
               color="success"
               delay={0.55}
             />
+          </div>
+
+          {/* Recent Videos - Full Width */}
+          <div className="col-span-12">
+            <RecentVideos />
           </div>
         </div>
       </div>
