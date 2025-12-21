@@ -220,7 +220,7 @@ export function NotificationPanel({ isOpen, onClose }: NotificationPanelProps) {
                             e.stopPropagation();
                             deleteNotification(notification.id);
                           }}
-                          className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg hover:bg-destructive/20 transition-all"
+                          className="opacity-0 h-8 w-8 flex items-center justify-center group-hover:opacity-100 p-1.5 rounded-lg hover:bg-destructive/20 transition-all"
                         >
                           <Trash2 className="w-3 h-3 text-destructive" />
                         </button>

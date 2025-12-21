@@ -32,7 +32,7 @@ export function IncidentDetailModal({ alert, isOpen, onClose }: IncidentDetailMo
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl glass border-border/50 p-0 overflow-hidden">
+      <DialogContent className="max-w-2xl glass border-border/50 max-h-[calc(100vh-4rem)] p-0 overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-primary/20 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-primary/40 transition-colors">
         <DialogHeader className="p-6 pb-0">
           <DialogTitle className="flex items-center gap-3">
             <div className={`p-2 rounded-lg ${
