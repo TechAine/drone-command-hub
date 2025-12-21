@@ -61,7 +61,7 @@ export function AlertsSidebar() {
   const [selectedAlert, setSelectedAlert] = useState<typeof alerts[0] | null>(null);
 
   return (
-    <div className="h-full flex flex-col">
+    <div className="h-[calc(100vh-12rem)] flex flex-col">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">

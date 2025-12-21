@@ -26,7 +26,7 @@ export function PatrolLogDetailModal({ log, isOpen, onClose }: PatrolLogDetailMo
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-3xl glass border-border/50 p-0 overflow-hidden">
+      <DialogContent className="max-w-lg glass border-border/50 p-0 max-h-[calc(100vh-4rem)] overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-primary/20 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-primary/40 transition-colors">
         <DialogHeader className="p-6 pb-0">
           <DialogTitle className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-primary/20">
@@ -39,7 +39,7 @@ export function PatrolLogDetailModal({ log, isOpen, onClose }: PatrolLogDetailMo
           </DialogTitle>
         </DialogHeader>
 
-        <div className="p-6 space-y-6">
+        <div className="p-4 space-y-6">
           {/* Map Preview */}
           <div className="relative aspect-[2/1] rounded-xl bg-secondary/50 overflow-hidden border border-border/30">
             {/* Simulated map with route */}
@@ -101,7 +101,7 @@ export function PatrolLogDetailModal({ log, isOpen, onClose }: PatrolLogDetailMo
                 )}
               </svg>
             </div>
-            
+
             {/* HUD overlay */}
             <div className="absolute top-3 left-3 hud-text text-xs">
               PATROL ROUTE: {log.area}
@@ -120,7 +120,7 @@ export function PatrolLogDetailModal({ log, isOpen, onClose }: PatrolLogDetailMo
           </div>
 
           {/* Details Grid */}
-          <div className="grid grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 gap-4">
             <div className="glass-card p-4 text-center">
               <Clock className="w-5 h-5 text-primary mx-auto mb-2" />
               <p className="text-xs text-muted-foreground mb-1">Duration</p>
@@ -137,9 +137,8 @@ export function PatrolLogDetailModal({ log, isOpen, onClose }: PatrolLogDetailMo
               <p className="font-semibold">{log.area}</p>
             </div>
             <div className="glass-card p-4 text-center">
-              <AlertTriangle className={`w-5 h-5 mx-auto mb-2 ${
-                log.incidents > 2 ? 'text-destructive' : log.incidents > 0 ? 'text-warning' : 'text-success'
-              }`} />
+              <AlertTriangle className={`w-5 h-5 mx-auto mb-2 ${log.incidents > 2 ? 'text-destructive' : log.incidents > 0 ? 'text-warning' : 'text-success'
+                }`} />
               <p className="text-xs text-muted-foreground mb-1">Incidents</p>
               <p className="font-semibold">{log.incidents}</p>
             </div>
