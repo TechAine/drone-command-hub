@@ -5,7 +5,8 @@ import { ControlHUD } from "@/components/dashboard/ControlHUD";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { LivePreviews } from "@/components/dashboard/LivePreviews";
 import { RecentVideos } from "@/components/dashboard/RecentVideos";
-import { Clock, Brain, HeartPulse, Zap, Radio, Shield } from "lucide-react";
+import { DroneMap } from "@/components/dashboard/DroneMap";
+import { Clock, Brain, HeartPulse, Zap, Radio, Shield, Map } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Dashboard() {
@@ -30,8 +31,8 @@ export default function Dashboard() {
           <div className="col-span-12 xl:col-span-8">
             <VideoPlayer />
             
-            {/* Live Previews under main video */}
-            <div className="mt-4">
+            {/* Live Previews and Map */}
+            <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -39,6 +40,18 @@ export default function Dashboard() {
                 className="glass-card"
               >
                 <LivePreviews />
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.25 }}
+                className="glass-card"
+              >
+                <div className="flex items-center gap-2 mb-3">
+                  <Map className="w-4 h-4 text-primary" />
+                  <h3 className="font-semibold">Drone Tracker</h3>
+                </div>
+                <DroneMap />
               </motion.div>
             </div>
           </div>

@@ -2,6 +2,9 @@ import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { motion } from "framer-motion";
 import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
+import { useNavigate } from "react-router-dom";
 import {
   Bell,
   Shield,
@@ -15,6 +18,10 @@ import {
   Globe,
   Lock,
   RefreshCw,
+  User,
+  Mail,
+  LogOut,
+  Key,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -41,6 +48,8 @@ function SettingItem({ icon, title, description, children }: SettingItemProps) {
 }
 
 export default function Settings() {
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
   const [notifications, setNotifications] = useState(true);
   const [aiShield, setAiShield] = useState(true);
   const [autoConnect, setAutoConnect] = useState(true);
@@ -50,6 +59,11 @@ export default function Settings() {
   const [autoRecord, setAutoRecord] = useState(true);
   const [confidenceThreshold, setConfidenceThreshold] = useState([85]);
   const [streamQuality, setStreamQuality] = useState([80]);
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate("/auth");
+  };
 
   return (
     <DashboardLayout>
@@ -66,8 +80,57 @@ export default function Settings() {
           </p>
         </motion.div>
 
-        {/* Settings Sections */}
+        {/* User Account */}
         <div className="space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.05 }}
+            className="glass-card"
+          >
+            <h2 className="font-semibold mb-4 flex items-center gap-2">
+              <User className="w-4 h-4 text-primary" />
+              Account
+            </h2>
+            <div className="space-y-4">
+              <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary/30 border border-border/30">
+                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center border-2 border-primary/30">
+                  <User className="w-8 h-8 text-primary" />
+                </div>
+                <div className="flex-1">
+                  <p className="font-semibold text-lg">{user?.email?.split("@")[0] || "Commander"}</p>
+                  <div className="flex items-center gap-2 text-muted-foreground text-sm mt-1">
+                    <Mail className="w-4 h-4" />
+                    <span>{user?.email || "No email"}</span>
+                  </div>
+                  <div className="flex items-center gap-1 mt-2">
+                    <Shield className="w-3 h-3 text-success" />
+                    <span className="text-xs text-success">Authorized Commander</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex gap-3">
+                <Button
+                  variant="outline"
+                  className="flex-1 gap-2"
+                  onClick={() => {}}
+                >
+                  <Key className="w-4 h-4" />
+                  Change Password
+                </Button>
+                <Button
+                  variant="destructive"
+                  className="flex-1 gap-2"
+                  onClick={handleSignOut}
+                >
+                  <LogOut className="w-4 h-4" />
+                  Sign Out
+                </Button>
+              </div>
+            </div>
+          </motion.div>
+
           {/* Notifications */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
