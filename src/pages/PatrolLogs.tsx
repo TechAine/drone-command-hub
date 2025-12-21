@@ -10,6 +10,8 @@ import {
 } from "@/components/ui/table";
 import { MapPin, Clock, Route, Eye, Download, Filter } from "lucide-react";
 import { StatCard } from "@/components/dashboard/StatCard";
+import { useState } from "react";
+import { PatrolLogDetailModal } from "@/components/dashboard/PatrolLogDetailModal";
 
 const patrolLogs = [
   {
@@ -70,6 +72,8 @@ const patrolLogs = [
 ];
 
 export default function PatrolLogs() {
+  const [selectedLog, setSelectedLog] = useState<typeof patrolLogs[0] | null>(null);
+
   return (
     <DashboardLayout>
       <div className="p-6">
@@ -213,7 +217,10 @@ export default function PatrolLogs() {
                     </span>
                   </TableCell>
                   <TableCell>
-                    <button className="p-2 rounded-lg hover:bg-secondary/50 transition-colors">
+                    <button 
+                      onClick={() => setSelectedLog(log)}
+                      className="p-2 rounded-lg hover:bg-secondary/50 transition-colors"
+                    >
                       <Eye className="w-4 h-4 text-primary" />
                     </button>
                   </TableCell>
@@ -222,6 +229,12 @@ export default function PatrolLogs() {
             </TableBody>
           </Table>
         </motion.div>
+
+        <PatrolLogDetailModal
+          log={selectedLog}
+          isOpen={!!selectedLog}
+          onClose={() => setSelectedLog(null)}
+        />
       </div>
     </DashboardLayout>
   );

@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { AlertTriangle, User, Car, Package, Eye } from "lucide-react";
+import { useState } from "react";
+import { IncidentDetailModal } from "./IncidentDetailModal";
 
 const alerts = [
   {
@@ -56,6 +58,8 @@ const iconMap = {
 };
 
 export function AlertsSidebar() {
+  const [selectedAlert, setSelectedAlert] = useState<typeof alerts[0] | null>(null);
+
   return (
     <div className="h-full flex flex-col">
       {/* Header */}
@@ -104,7 +108,10 @@ export function AlertsSidebar() {
                 </div>
 
                 {/* View button */}
-                <button className="opacity-0 group-hover:opacity-100 transition-opacity p-2 rounded-lg hover:bg-secondary/50">
+                <button 
+                  onClick={() => setSelectedAlert(alert)}
+                  className="opacity-0 group-hover:opacity-100 transition-opacity p-2 rounded-lg hover:bg-secondary/50"
+                >
                   <Eye className="w-4 h-4 text-primary" />
                 </button>
               </div>
@@ -112,6 +119,12 @@ export function AlertsSidebar() {
           );
         })}
       </div>
+
+      <IncidentDetailModal
+        alert={selectedAlert}
+        isOpen={!!selectedAlert}
+        onClose={() => setSelectedAlert(null)}
+      />
     </div>
   );
 }
